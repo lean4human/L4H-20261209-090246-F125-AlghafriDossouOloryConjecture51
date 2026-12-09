@@ -24,6 +24,30 @@
           "value": "在环上尽可能均匀地放置标记即可达到此下界。沿割点拼接图时，该下界可以估计带有多个标记顶点的二连通块对计数的贡献。"
         }
       },
+      "review": {
+        "boundary_cases": "The admissible domain begins at order three and at one mark. With one mark there is one gap of size k−1. With all vertices marked the gap sizes sum to zero and the bound is one.",
+        "correspondence": {
+          "conclusion": "The number of connected induced vertex sets containing all marks is at least one plus the minimum sum of triangular costs of ℓ gaps totaling k−ℓ.",
+          "correspondence": "The order and deletion predicates implement §2.1. The target counts the prescribed finite subtype and takes the natural infimum of a nonempty cost set, which equals the specified minimum. The reversed display of the inequality uses ≤ with the lower bound as its left operand.",
+          "definitions": "Section 1.1 p. 2 defines connected sets as nonempty vertex sets inducing a connected graph. Section 2.1 p. 10 defines N(B)_S and T(m). Section 8.3 p. 38 defines μ_ℓ(m) by minimizing sums of T of the nonnegative integral gaps.",
+          "hypotheses": "The graph is finite, simple, undirected and connected, of order at least three, and stays connected after every single-vertex deletion. The chosen mark set is a nonempty subset of its vertices.",
+          "reviewer": "site-review-ctDDSt6Whs5pTrnpn6xLvZIY4hiJmls7P5uTEM_0AUs",
+          "scope": "The target covers all allowed graph orders and mark sets, including all of Lemma 52's partial cases. The block–cut tree reductions in §8.4(2) and the extremal classification in Conjecture 1 are separate questions.",
+          "source_statement": "Conjecture 51 in arXiv:2612.00029v1, §8.3 p. 38, asserts N(B)_S ≥ 1 + μ_ℓ(k−ℓ) for each graph B of order k and each mark set S of size ℓ ≥ 1 under 2-connectedness. Section 8.4(3) on p. 39 restates it."
+        },
+        "dependencies": "The correspondence uses §§1.1, 2.1, 8.3 and 8.4(3) plus Lemma 8 for sharpness. The frozen Lean target uses Mathlib connectivity, finite sums and the natural infimum. The solution separately imports the pinned TrureTuring theorem.",
+        "domains": "Finite undirected simple graphs on an arbitrary finite vertex type of cardinality at least three, nonempty finite vertex subsets, and nonnegative integer gap sizes and costs.",
+        "evidence": {
+          "audit_sha256": "d36abf86630f62d89a3cf1953271082a5ae7c93df9e203b6f04889100381fcb2",
+          "owner_pull_request": 1,
+          "proposal_sha256": "58ffd17908f92962c0831bcd3010d0563347ac79624df93e82a1683086315ee7"
+        },
+        "nonvacuity": "Every cycle of order at least three meets the graph hypotheses. The full vertex set witnesses the counted subtype for each mark set, and a gap tuple carrying all unmarked vertices in one index witnesses the cost set.",
+        "preparer": "site-publication-f4e2ed9ad2df900853e7f0a27ad559f586e3e84b",
+        "reviewer": "site-review-ctDDSt6Whs5pTrnpn6xLvZIY4hiJmls7P5uTEM_0AUs",
+        "source_sha256": "caa26c9a30f134ff9d26acaf63336382def5c7e9b84b42e11251a4c9395a513f",
+        "target_digest": "084635ef91a3c5d4711a94a2c70991ea073df9a7722fb5ccfbdea6f64c4bc5c4"
+      },
       "source": {
         "authors": [
           "Ahmed Alghafri",
@@ -35,7 +59,7 @@
         "revision": "f4e2ed9ad2df900853e7f0a27ad559f586e3e84b",
         "sha256": "caa26c9a30f134ff9d26acaf63336382def5c7e9b84b42e11251a4c9395a513f"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "084635ef91a3c5d4711a94a2c70991ea073df9a7722fb5ccfbdea6f64c4bc5c4"
     }
   }

@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The least order is three, so the triangle is included and a connected graph of order two is outside the scope of the paper's definition.",
+      "clause": "graph-domain",
+      "conclusion": "Every graph in this domain is subject to the marked-count lower bound when its chosen mark set is nonempty.",
+      "definitions": "A Fintype instance provides the finite carrier and its order k. SimpleGraph supplies symmetric and irreflexive adjacency, and the singleton complement induces B minus the selected vertex.",
+      "dependencies": "Section 1.1 specifies finite simple undirected graphs. Section 2.1 defines order and deletion. The Mathlib connectivity module supplies SimpleGraph.induce and Connected.",
+      "hypotheses": "The order bound, original connectedness and connectedness after each vertex deletion exactly implement the definition of 2-connected in §2.1.",
+      "nonvacuity": "The complete graph on three vertices is connected and each deletion leaves a connected edge, so the graph hypotheses are realizable.",
+      "quantifiers": "The target ranges over every finite vertex type and each simple graph on that type. The deletion condition ranges over every vertex of the graph.",
+      "scope_and_credit": "Alghafri and Dossou-Olory specify these graph hypotheses on pp. 2 and 10 and quantify over this domain in Conjecture 51 on p. 38.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton and the full vertex set are both permitted. The empty subset lies outside Conjecture 51 by its explicit ℓ ≥ 1 condition.",
+      "clause": "marked-domain",
+      "conclusion": "The inequality is required separately for each admissible S and uses the cardinality of that same set in the bound.",
+      "definitions": "Finset V represents a vertex subset without multiplicities. Its cardinality S.card is the paper's ℓ, and the difference k minus ℓ counts the unmarked vertices.",
+      "dependencies": "Conjecture 51 states S ⊆ V(B) and ℓ ≥ 1. Finset membership and cardinality implement that set data in Lean.",
+      "hypotheses": "S.Nonempty is equivalent to positive cardinality. Membership in the ambient vertex set is enforced by the type V.",
+      "nonvacuity": "At order at least three one can choose any vertex as the only mark or mark the entire graph, so the mark hypothesis leaves both ends of the range.",
+      "quantifiers": "After choosing a graph, the Lean target quantifies over every finite subset of its vertex type and tests nonemptiness for the chosen set.",
+      "scope_and_credit": "The quantifier in the authors' Conjecture 51 applies to all nonempty mark sets, including the one- and two-mark cases discussed after Lemma 52.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The full vertex set is counted for every admissible B and S. When S is the full vertex set, it is the only counted set.",
+      "clause": "marked-count",
+      "conclusion": "The resulting natural number equals the paper's N(B) indexed by S and is the quantity on the upper side of the Lean inequality.",
+      "definitions": "The subtype keeps exactly the Finsets containing all vertices of S on which the induced graph is connected. Each distinct vertex set contributes once.",
+      "dependencies": "The definition combines the connected induced vertex sets from §1.1 with the containing-Z convention from §2.1. Nat.card counts the finite subtype.",
+      "hypotheses": "A counted set contains S and inherits adjacency from B. Connected includes nonemptiness, which also follows here from S.Nonempty.",
+      "nonvacuity": "Under B.Connected, the universal finset supplies a witness of the counting subtype for every admissible mark set.",
+      "quantifiers": "The cardinality ranges over all subsets A of the finite vertex type and evaluates the containment and connectivity tests separately for each A.",
+      "scope_and_credit": "The paper defines N(G) and N(G) indexed by Z on pp. 2 and 10. It discusses the separate count F for arbitrary connected subgraphs in §1.4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When m is zero, each gap is zero and the attainable cost is zero. At ℓ = 1 the unique gap is m and the minimum is T(m).",
+      "clause": "gap-minimum",
+      "conclusion": "The natural infimum of the nonempty set of realized costs is its attained minimum, the μ_ℓ(m) defined just before Conjecture 51.",
+      "definitions": "A function on Fin ℓ is an ordered tuple of ℓ nonnegative integers. The term (g i + 1).choose 2 is precisely T(g_i) from §2.1.",
+      "dependencies": "The triangular number comes from §2.1 and the minimizing set from §8.3. The Lean imports provide sums over Fin ℓ and the natural-order infimum.",
+      "hypotheses": "For use in the conjecture, ℓ is positive because S is nonempty, and m is the number of unmarked vertices since S.card is bounded by the graph order.",
+      "nonvacuity": "Choose one index in the positive-size Fin ℓ and assign it all m unmarked vertices. Set every other gap to zero to obtain a realized cost.",
+      "quantifiers": "For fixed natural ℓ and m the cost set ranges over every function from Fin ℓ to ℕ whose entries sum to m.",
+      "scope_and_credit": "The authors give both the minimizing composition and its balanced closed form in §8.3. Lean uses their defining minimum, so the closed form is available mathematically without an extra target premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For S equal to all vertices the right-hand cost is μ_k(0) = 0 and exactly one set is counted. With one mark the bound is 1 + T(k−1).",
+      "clause": "lower-bound",
+      "conclusion": "Writing the lower bound on the left of ≤ gives the paper's N(B)_S ≥ 1 + μ_ℓ(k−ℓ) with its original direction and its extra unit term.",
+      "definitions": "Fintype.card V is k, S.card is ℓ, and the natural subtraction is the cardinality of the complement because S is a subset of the finite carrier.",
+      "dependencies": "Section 8.3 states the inequality and §8.4(3) repeats its full scope. Lemma 8 provides sharpness, and the target uses the two earlier Lean definitions.",
+      "hypotheses": "The inequality follows the order, connectedness, deletion and nonempty-mark hypotheses, with no restriction on how the marks are situated.",
+      "nonvacuity": "On a cycle with balanced gaps Lemma 8 counts exactly the full set and the complements of nonempty intervals in one gap, attaining this bound.",
+      "quantifiers": "For all admissible B and S the target asserts one inequality using the counts and gap minimum computed from those particular arguments.",
+      "scope_and_credit": "Both paper authors posed the bound. Lemma 52 proves restricted cases. The fixed TrureTuring declaration MarkedConnected.conjecture51 proves the full inequality.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lemma 52(a)–(c) treats at least half marked, marks on a common cycle and orders at most nine. The cited conjecture includes all these cases and beyond.",
+      "clause": "source-attribution",
+      "conclusion": "The cited declaration expresses the asserted lower bound. The archived paper lists it as open after presenting the partial results of Lemma 52.",
+      "definitions": "The cited paragraph introduces the gap minimum in terms of T from §2.1, and the marked count uses the connected-set convention of §§1.1 and 2.1.",
+      "dependencies": "The PDF title page supplies both names and the version date. The original assertion is at §8.3 p. 38 and the later restatement is at §8.4(3) p. 39.",
+      "hypotheses": "The source attribution covers the paper's exact admissibility conditions, including the order-three convention and the positive mark count.",
+      "nonvacuity": "The statement has admissible instances such as cycles with any nonempty marks, for which the paper provides an explicit count in Lemma 8.",
+      "quantifiers": "The citation attaches to the full universal assertion that §8.4(3) restates for all 2-connected graphs.",
+      "scope_and_credit": "Credit for posing the general inequality and proving the special cases goes to the two paper authors. The repository-derived full formal proof is credited to TrureTuring's pinned declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "58ffd17908f92962c0831bcd3010d0563347ac79624df93e82a1683086315ee7",
+  "repository": "lean4human/L4H-20261209-090246-F125-AlghafriDossouOloryConjecture51",
+  "reviewer_operation": "site-review-ctDDSt6Whs5pTrnpn6xLvZIY4hiJmls7P5uTEM_0AUs",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The versioned source defines finite simple undirected graphs and connected vertex sets in §1.1, and fixes 2-connectedness, N(B)_S and the triangular function T in §2.1. Section 8.3 defines the minimum over nonnegative integral gaps and states the bound in Conjecture 51. Section 8.4(3) restates the same unrestricted 2-connected case. The frozen README and Lean cover the entire graph and mark domain, both quantities and the direction of the inequality. The existence of balanced cycles establishes sharpness via Lemma 8. It is background for the stated universal bound. Lemma 52 supplies partial results in the original work, and the pinned TrureTuring declaration supplies the full formal proof.",
+  "source_digest": "caa26c9a30f134ff9d26acaf63336382def5c7e9b84b42e11251a4c9395a513f",
+  "target_id": "proposition"
+}
