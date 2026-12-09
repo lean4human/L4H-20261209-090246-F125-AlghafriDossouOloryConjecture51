@@ -9,5 +9,34 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-090246-F125-AlghafriDossouOloryConjecture51",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $B$ be any finite simple undirected 2-connected graph of order $k$, and let $S\\subseteq V(B)$ be any set of $\\ell\\ge 1$ marked vertices. The conjecture asserts\n\n$$\nN(B)_S \\ge 1+\\mu_\\ell(k-\\ell).\n$$",
+          "title": "Alghafri–Dossou-Olory Conjecture 51 on connected induced sets containing all marked vertices",
+          "value": "The bound is sharp because a cycle attains it when the marks are spaced as evenly as possible. It controls the contribution of a 2-connected block with several marked vertices when graphs are assembled along cut vertices."
+        },
+        "zh": {
+          "statement": "设 $B$ 是任意一个有 $k$ 个顶点的有限无向简单二连通图，$S\\subseteq V(B)$ 是任意一个含 $\\ell\\ge 1$ 个顶点的标记集。猜想断言\n\n$$\nN(B)_S \\ge 1+\\mu_\\ell(k-\\ell).\n$$",
+          "title": "包含全部标记顶点的连通诱导子图数下界（Alghafri–Dossou-Olory 猜想 51）",
+          "value": "在环上尽可能均匀地放置标记即可达到此下界。沿割点拼接图时，该下界可以估计带有多个标记顶点的二连通块对计数的贡献。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ahmed Alghafri",
+          "Audace A. V. Dossou-Olory"
+        ],
+        "locator": "arXiv:2612.00029v1, §8.3, PDF p. 38, Conjecture 51 and the definition of the gap minimum immediately before it. Restated in §8.4(3), p. 39. 第 8.3 节，PDF 第 38 页，猜想 51 及其紧前的间隔最小值定义。同题重列于第 39 页第 8.4 节第 (3) 项。",
+        "path": "README.md",
+        "prior_credit": "Alghafri and Dossou-Olory state the bound in Conjecture 51. Their Lemma 52 establishes it when at least half the vertices are marked, when the marks lie on a common cycle, or when the graph has at most nine vertices. TrureTuring proves the general case in MarkedConnected.conjecture51 at commit 837f9c718ae0607cf45876459311ba4677717d22.",
+        "revision": "f4e2ed9ad2df900853e7f0a27ad559f586e3e84b",
+        "sha256": "caa26c9a30f134ff9d26acaf63336382def5c7e9b84b42e11251a4c9395a513f"
+      },
+      "state": "preparing",
+      "target_digest": "084635ef91a3c5d4711a94a2c70991ea073df9a7722fb5ccfbdea6f64c4bc5c4"
+    }
+  }
 }
